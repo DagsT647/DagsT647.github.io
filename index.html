@@ -1,0 +1,132 @@
+<!DOCTYPE html> <!-- Tells the browser this is an HTML5 document -->
+<html lang="en"> <!-- Root element; lang="en" helps screen readers and search engines -->
+<head> <!-- Holds page metadata, not visible content -->
+  <meta charset="UTF-8"> <!-- Sets character encoding so all symbols display correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes the page scale properly on phones -->
+  <title>Deshawn Stevens | Dedicated, Skilled, Client-Focused</title> <!-- Text shown in the browser tab -->
+  <meta name="description" content="Deshawn Stevens: hardworking, dedicated and ready to find a solution for any task, big or small."> <!-- Summary shown by search engines -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Starts connecting early to the Google Fonts server for faster loading -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Same for the server that hosts the font files -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"> <!-- Loads the Fraunces (headings) and Inter (body) fonts -->
+  <link rel="stylesheet" href="styles.css"> <!-- Connects our own CSS file for styling -->
+</head> <!-- End of the head section -->
+<body> <!-- Holds everything visible on the page -->
+
+  <header class="site-header" id="top"> <!-- Fixed top bar; id="top" is the target of "back to top" links -->
+    <a class="logo" href="#top" aria-label="Deshawn Stevens, home">DS</a> <!-- Round initials logo that links to the top of the page -->
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav"> <!-- Hamburger button, visible only on phones -->
+      <span></span><span></span><span></span> <!-- Three bars that form the hamburger icon (styled in CSS) -->
+    </button> <!-- End of the menu button -->
+    <nav id="nav" class="nav"> <!-- Navigation menu that the button above opens and closes -->
+      <a href="#about">About</a> <!-- Link that scrolls to the About section -->
+      <a href="#strengths">Strengths</a> <!-- Link that scrolls to the Strengths section -->
+      <a href="#approach">Approach</a> <!-- Link that scrolls to the Approach section -->
+      <a href="#contact" class="nav-cta">Get in touch</a> <!-- Highlighted button-style link to the contact form -->
+    </nav> <!-- End of navigation -->
+  </header> <!-- End of the header -->
+
+  <main> <!-- Main content of the page -->
+    <!-- HERO: the large welcome area at the top -->
+    <section class="hero"> <!-- Full-screen intro section -->
+      <div class="hero-inner"> <!-- Wrapper that keeps hero text centered and a readable width -->
+        <p class="eyebrow">Hello, I'm</p> <!-- Small greeting above the name -->
+        <h1>Deshawn <span class="accent">Stevens</span></h1> <!-- Main page heading; the surname gets an accent color -->
+        <p class="tagline">Hardworking. Dedicated. <span id="typed" aria-live="polite"></span></p> <!-- Tagline; the empty span is filled by the typing animation in script.js -->
+        <div class="hero-actions"> <!-- Row holding the two hero buttons -->
+          <a href="#contact" class="btn btn-primary">Work with me</a> <!-- Main call-to-action button to the contact form -->
+          <a href="#about" class="btn btn-ghost">Read my story</a> <!-- Secondary outlined button to the About section -->
+        </div> <!-- End of hero buttons -->
+      </div> <!-- End of hero wrapper -->
+      <a href="#about" class="scroll-hint" aria-label="Scroll to About">&#8595;</a> <!-- Bouncing down arrow (&#8595; is the arrow character) -->
+    </section> <!-- End of hero -->
+
+    <!-- ABOUT: contains your personal paragraph -->
+    <section id="about" class="section"> <!-- About section; id lets links jump here -->
+      <div class="container narrow reveal"> <!-- Narrow centered box that fades in on scroll -->
+        <h2>About me</h2> <!-- Section heading -->
+        <blockquote class="statement"> <!-- Quote-style block with an accent line on the left -->
+          <p>Thank you for taking the time to learn about me. I believe I'm hardworking and dedicated to finishing any assignment or task asked of me. From the smallest of asks to the biggest I'll find a solution; you can always count on me to find a way.</p> <!-- First part of your paragraph -->
+          <p>Having the right skillset is one of the most important traits in this field. After countless hours and preparation, I know how to get it done. Still, the most valuable part of the job is working with my clients. Being patient and understanding gives a more authentic and memorable experience to build a connection for any future issues.</p> <!-- Middle part of your paragraph -->
+          <p>I value my work, the people I work with, and those who need my help. Putting your faith in my abilities gives me confidence and motivation to do the best I have to offer, getting the desired results you want.</p> <!-- Final part of your paragraph -->
+        </blockquote> <!-- End of the quote block -->
+      </div> <!-- End of the About box -->
+    </section> <!-- End of About -->
+
+    <!-- STRENGTHS: four cards built from your paragraph -->
+    <section id="strengths" class="section alt"> <!-- Section with a slightly darker background (alt) -->
+      <div class="container"> <!-- Wider centered box -->
+        <h2 class="reveal">What you can count on</h2> <!-- Section heading that fades in -->
+        <div class="cards"> <!-- Grid that arranges the cards -->
+          <article class="card reveal"> <!-- Card 1 -->
+            <div class="icon" aria-hidden="true">&#10003;</div> <!-- Checkmark icon; hidden from screen readers because it is decorative -->
+            <h3>Finds a way</h3> <!-- Card title -->
+            <p>From the smallest ask to the biggest, I keep going until there is a solution.</p> <!-- Card description -->
+          </article> <!-- End of card 1 -->
+          <article class="card reveal"> <!-- Card 2 -->
+            <div class="icon" aria-hidden="true">&#9881;</div> <!-- Gear icon -->
+            <h3>The right skillset</h3> <!-- Card title -->
+            <p>Countless hours of practice and preparation mean I know how to get it done.</p> <!-- Card description -->
+          </article> <!-- End of card 2 -->
+          <article class="card reveal"> <!-- Card 3 -->
+            <div class="icon" aria-hidden="true">&#9825;</div> <!-- Heart icon -->
+            <h3>Client first</h3> <!-- Card title -->
+            <p>Patience and understanding build a real connection, and a better experience for any future issue.</p> <!-- Card description -->
+          </article> <!-- End of card 3 -->
+          <article class="card reveal"> <!-- Card 4 -->
+            <div class="icon" aria-hidden="true">&#9733;</div> <!-- Star icon -->
+            <h3>Results-driven</h3> <!-- Card title -->
+            <p>Your trust motivates me to give my best and deliver the outcome you want.</p> <!-- Card description -->
+          </article> <!-- End of card 4 -->
+        </div> <!-- End of the card grid -->
+      </div> <!-- End of the container -->
+    </section> <!-- End of Strengths -->
+
+    <!-- APPROACH: how you work, as numbered steps -->
+    <section id="approach" class="section"> <!-- Approach section -->
+      <div class="container narrow"> <!-- Narrow centered box -->
+        <h2 class="reveal">How I work</h2> <!-- Section heading -->
+        <ol class="steps"> <!-- Ordered list of the four steps -->
+          <li class="reveal"><span class="num">1</span><div><h3>Listen</h3><p>I take the time to understand what you need and why it matters.</p></div></li> <!-- Step 1: number circle plus title and text -->
+          <li class="reveal"><span class="num">2</span><div><h3>Solve</h3><p>I apply my skills and preparation to find the right solution.</p></div></li> <!-- Step 2 -->
+          <li class="reveal"><span class="num">3</span><div><h3>Deliver</h3><p>I finish what I start and make sure you get the result you wanted.</p></div></li> <!-- Step 3 -->
+          <li class="reveal"><span class="num">4</span><div><h3>Stay connected</h3><p>I'm here for any future issues, because relationships last longer than tasks.</p></div></li> <!-- Step 4 -->
+        </ol> <!-- End of the steps list -->
+      </div> <!-- End of the container -->
+    </section> <!-- End of Approach -->
+
+    <!-- CONTACT: message form -->
+    <section id="contact" class="section alt"> <!-- Contact section with the alternate background -->
+      <div class="container narrow reveal"> <!-- Narrow box that fades in -->
+        <h2>Let's talk</h2> <!-- Section heading -->
+        <p class="lead">Have a task, big or small? Send me a message and I'll get back to you.</p> <!-- Intro line above the form -->
+        <form id="contact-form" novalidate> <!-- Form; novalidate turns off the browser's own checks so script.js handles them -->
+          <div class="field"> <!-- Wrapper for the name input and its label -->
+            <label for="name">Name</label> <!-- Label linked to the input with id="name" -->
+            <input type="text" id="name" name="name" autocomplete="name" required> <!-- Text box for the visitor's name -->
+            <span class="error" data-for="name"></span> <!-- Space where script.js shows a name error message -->
+          </div> <!-- End of name field -->
+          <div class="field"> <!-- Wrapper for the email input and its label -->
+            <label for="email">Email</label> <!-- Label linked to the email input -->
+            <input type="email" id="email" name="email" autocomplete="email" required> <!-- Box for the visitor's email address -->
+            <span class="error" data-for="email"></span> <!-- Space for an email error message -->
+          </div> <!-- End of email field -->
+          <div class="field"> <!-- Wrapper for the message box and its label -->
+            <label for="message">How can I help?</label> <!-- Label linked to the message box -->
+            <textarea id="message" name="message" rows="5" required></textarea> <!-- Multi-line box for the message, 5 rows tall -->
+            <span class="error" data-for="message"></span> <!-- Space for a message error -->
+          </div> <!-- End of message field -->
+          <button type="submit" class="btn btn-primary">Send message</button> <!-- Button that submits the form -->
+          <p class="form-status" id="form-status" role="status"></p> <!-- Area where script.js shows success or failure text -->
+        </form> <!-- End of the form -->
+      </div> <!-- End of the container -->
+    </section> <!-- End of Contact -->
+  </main> <!-- End of main content -->
+
+  <footer class="site-footer"> <!-- Bottom bar of the page -->
+    <p>&copy; <span id="year"></span> Deshawn Stevens. All rights reserved.</p> <!-- Copyright line; script.js fills in the current year -->
+    <a href="#top">Back to top &#8593;</a> <!-- Link that scrolls back up; &#8593; is an up arrow -->
+  </footer> <!-- End of footer -->
+
+  <script src="script.js"></script> <!-- Loads the JavaScript last so the page elements already exist -->
+</body> <!-- End of body -->
+</html> <!-- End of the document -->

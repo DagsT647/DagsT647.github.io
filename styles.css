@@ -1,0 +1,388 @@
+/* ===== THEME VARIABLES: change colors here and the whole site updates ===== */
+:root { /* :root means the whole document */
+  --bg: #fbfaf7; /* Main page background (warm off-white) */
+  --bg-alt: #f1eee7; /* Background for alternating sections */
+  --ink: #1d2433; /* Main text color */
+  --muted: #5b6475; /* Softer gray for secondary text */
+  --brand: #1f4e5f; /* Primary teal color for buttons and highlights */
+  --brand-dark: #153844; /* Darker teal for headings and hover states */
+  --accent: #d9822b; /* Orange accent color */
+  --card: #ffffff; /* Card background */
+  --line: #e3ded2; /* Thin border color */
+  --radius: 14px; /* Standard rounded-corner size */
+  --shadow: 0 8px 24px rgba(29, 36, 51, 0.08); /* Standard soft shadow */
+  --header-h: 68px; /* Height of the fixed top bar */
+} /* End of variables */
+
+/* ===== BASE / RESET ===== */
+*, *::before, *::after { box-sizing: border-box; } /* Makes padding and borders count inside an element's width, which simplifies layout */
+
+html { /* Rules for the whole page */
+  scroll-behavior: smooth; /* Animates jumps when clicking anchor links */
+  scroll-padding-top: var(--header-h); /* Stops sections from hiding under the fixed header after a jump */
+} /* End of html */
+
+body { /* Rules for the page body */
+  margin: 0; /* Removes the default browser margin */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* Uses Inter, falling back to system fonts */
+  color: var(--ink); /* Default text color */
+  background: var(--bg); /* Page background */
+  line-height: 1.7; /* Comfortable spacing between lines of text */
+  -webkit-font-smoothing: antialiased; /* Smoother text rendering on Mac and iOS */
+} /* End of body */
+
+h1, h2, h3 { /* All headings share these rules */
+  font-family: "Fraunces", Georgia, serif; /* Serif font for headings, Georgia as backup */
+  line-height: 1.2; /* Tighter line spacing for headings */
+  margin: 0 0 0.5em; /* No top margin; small space below */
+} /* End of headings */
+h2 { /* Section headings */
+  font-size: clamp(1.8rem, 4vw, 2.5rem); /* Scales with screen width between a minimum and maximum size */
+  color: var(--brand-dark); /* Dark teal */
+} /* End of h2 */
+h3 { /* Card and step titles */
+  font-size: 1.2rem; /* Fixed smaller size */
+  color: var(--brand-dark); /* Dark teal */
+} /* End of h3 */
+p { margin: 0 0 1em; } /* Paragraphs get space below only */
+a { color: inherit; } /* Links take on the surrounding text color */
+
+:focus-visible { /* Shown when an element is focused with the keyboard */
+  outline: 3px solid var(--accent); /* Clear orange outline for accessibility */
+  outline-offset: 3px; /* Gap between the element and the outline */
+  border-radius: 4px; /* Slightly rounded outline */
+} /* End of focus style */
+
+/* ===== HEADER ===== */
+.site-header { /* The fixed top bar */
+  position: fixed; /* Stays at the top while scrolling */
+  inset: 0 0 auto 0; /* Pins it to the top, left and right edges */
+  height: var(--header-h); /* Uses the shared header height */
+  display: flex; /* Lays out logo and menu in a row */
+  align-items: center; /* Centers items vertically */
+  justify-content: space-between; /* Logo on the left, menu on the right */
+  padding: 0 clamp(1rem, 4vw, 3rem); /* Side spacing that grows with screen width */
+  background: rgba(251, 250, 247, 0.88); /* Semi-transparent background */
+  backdrop-filter: blur(10px); /* Blurs the content scrolling behind the header */
+  border-bottom: 1px solid transparent; /* Invisible border, revealed after scrolling */
+  z-index: 50; /* Keeps the header above other content */
+  transition: border-color .3s, box-shadow .3s; /* Smoothly animates the border and shadow appearing */
+} /* End of header */
+.site-header.scrolled { /* Added by script.js once the user scrolls down */
+  border-color: var(--line); /* Shows the bottom border */
+  box-shadow: 0 2px 12px rgba(0,0,0,.05); /* Adds a faint shadow */
+} /* End of scrolled state */
+
+.logo { /* Round "DS" initials badge */
+  font-family: "Fraunces", serif; /* Heading font */
+  font-weight: 700; /* Bold */
+  font-size: 1.15rem; /* Slightly larger than body text */
+  text-decoration: none; /* Removes the link underline */
+  color: #fff; /* White letters */
+  background: var(--brand); /* Teal circle */
+  width: 42px; /* Circle width */
+  height: 42px; /* Circle height (same, so it's a circle) */
+  display: grid; /* Grid makes centering easy */
+  place-items: center; /* Centers the letters inside */
+  border-radius: 50%; /* Turns the square into a circle */
+} /* End of logo */
+
+.nav { /* Menu container */
+  display: flex; /* Links in a row */
+  align-items: center; /* Vertically centered */
+  gap: 1.6rem; /* Space between links */
+} /* End of nav */
+.nav a { /* Each menu link */
+  text-decoration: none; /* No underline */
+  font-weight: 500; /* Medium weight */
+  font-size: .95rem; /* Slightly smaller text */
+  color: var(--muted); /* Gray by default */
+  transition: color .2s; /* Smooth color change on hover */
+} /* End of nav links */
+.nav a:hover, .nav a.active { color: var(--brand); } /* Teal when hovered or when it's the current section */
+.nav .nav-cta { /* The "Get in touch" pill button */
+  color: #fff; /* White text */
+  background: var(--brand); /* Teal background */
+  padding: .5rem 1.1rem; /* Inner spacing */
+  border-radius: 999px; /* Fully rounded ends */
+} /* End of nav-cta */
+.nav .nav-cta:hover { /* Hover state for that button */
+  background: var(--brand-dark); /* Darker teal */
+  color: #fff; /* Keeps text white */
+} /* End of nav-cta hover */
+
+.nav-toggle { /* Hamburger button */
+  display: none; /* Hidden on desktop; shown on mobile below */
+  background: none; /* No button background */
+  border: 0; /* No border */
+  padding: 8px; /* Larger click area */
+  cursor: pointer; /* Hand cursor on hover */
+} /* End of nav-toggle */
+.nav-toggle span { /* Each of the three bars */
+  display: block; /* Lets the span have width and height */
+  width: 24px; /* Bar length */
+  height: 2px; /* Bar thickness */
+  background: var(--ink); /* Dark color */
+  margin: 5px 0; /* Space between bars */
+  transition: transform .3s, opacity .3s; /* Smooth animation into an X */
+} /* End of bars */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); } /* When open, top bar moves down and tilts */
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; } /* When open, middle bar disappears */
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); } /* When open, bottom bar moves up and tilts, forming an X */
+
+/* ===== HERO ===== */
+.hero { /* Large intro section */
+  min-height: 100vh; /* At least the full screen height */
+  display: grid; /* Grid for easy centering */
+  place-items: center; /* Centers content both ways */
+  position: relative; /* Lets the arrow be positioned inside it */
+  padding: calc(var(--header-h) + 2rem) 1.5rem 4rem; /* Top padding clears the header */
+  text-align: center; /* Centers text */
+  background: /* Layered backgrounds, top layer first */
+    radial-gradient(circle at 15% 20%, rgba(217,130,43,.14), transparent 40%), /* Soft orange glow, upper left */
+    radial-gradient(circle at 85% 80%, rgba(31,78,95,.16), transparent 45%), /* Soft teal glow, lower right */
+    var(--bg); /* Base color underneath */
+} /* End of hero */
+.hero-inner { max-width: 760px; } /* Keeps hero text from stretching too wide */
+.eyebrow { /* Small "Hello, I'm" text */
+  text-transform: uppercase; /* ALL CAPS */
+  letter-spacing: .2em; /* Wide letter spacing */
+  font-size: .85rem; /* Small */
+  color: var(--accent); /* Orange */
+  font-weight: 600; /* Semi-bold */
+  margin-bottom: .5rem; /* Small gap below */
+} /* End of eyebrow */
+.hero h1 { /* Your name */
+  font-size: clamp(2.8rem, 9vw, 5.5rem); /* Very large, scales with screen */
+  color: var(--brand-dark); /* Dark teal */
+  margin-bottom: .3em; /* Gap below the name */
+} /* End of hero h1 */
+.accent { color: var(--accent); } /* Orange text for highlighted words */
+.tagline { /* Line under your name */
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem); /* Scaling size */
+  color: var(--muted); /* Gray */
+  min-height: 2.2em; /* Reserves space so the layout doesn't jump while typing */
+} /* End of tagline */
+#typed { /* Text typed by JavaScript */
+  color: var(--brand); /* Teal */
+  font-weight: 600; /* Semi-bold */
+  border-right: 2px solid var(--accent); /* Orange line that acts as a text cursor */
+  padding-right: 3px; /* Gap between text and cursor */
+  animation: blink 1s steps(1) infinite; /* Makes the cursor blink forever */
+} /* End of #typed */
+@keyframes blink { 50% { border-color: transparent; } } /* Halfway through, the cursor becomes invisible, creating a blink */
+.hero-actions { /* Container for hero buttons */
+  display: flex; /* Buttons side by side */
+  gap: 1rem; /* Space between buttons */
+  justify-content: center; /* Centered */
+  flex-wrap: wrap; /* Stack on narrow screens */
+  margin-top: 1.5rem; /* Space above */
+} /* End of hero-actions */
+.scroll-hint { /* Down arrow at the bottom of the hero */
+  position: absolute; /* Positioned relative to the hero */
+  bottom: 1.5rem; /* Distance from the bottom */
+  left: 50%; /* Horizontal center... */
+  transform: translateX(-50%); /* ...shifted back by half its own width */
+  text-decoration: none; /* No underline */
+  font-size: 1.6rem; /* Arrow size */
+  color: var(--brand); /* Teal */
+  animation: bob 2s ease-in-out infinite; /* Gentle up-and-down bounce */
+} /* End of scroll-hint */
+@keyframes bob { 50% { transform: translate(-50%, 8px); } } /* Midway, the arrow moves 8px down */
+
+/* ===== BUTTONS ===== */
+.btn { /* Shared button styles */
+  display: inline-block; /* Allows padding while staying inline */
+  font: inherit; /* Uses the page font instead of the browser default */
+  font-weight: 600; /* Semi-bold */
+  cursor: pointer; /* Hand cursor */
+  text-decoration: none; /* No underline on link-buttons */
+  padding: .85rem 1.7rem; /* Inner spacing */
+  border-radius: 999px; /* Pill shape */
+  border: 2px solid transparent; /* Reserves border space so variants don't change size */
+  transition: transform .2s, background .2s, color .2s, box-shadow .2s; /* Smooth hover effects */
+} /* End of .btn */
+.btn:hover { transform: translateY(-2px); } /* Lifts the button slightly on hover */
+.btn-primary { /* Solid button */
+  background: var(--brand); /* Teal fill */
+  color: #fff; /* White text */
+  box-shadow: var(--shadow); /* Soft shadow */
+} /* End of btn-primary */
+.btn-primary:hover { background: var(--brand-dark); } /* Darker teal on hover */
+.btn-ghost { /* Outlined button */
+  border-color: var(--brand); /* Teal outline */
+  color: var(--brand); /* Teal text */
+} /* End of btn-ghost */
+.btn-ghost:hover { /* Hover for outlined button */
+  background: var(--brand); /* Fills with teal */
+  color: #fff; /* Text turns white */
+} /* End of btn-ghost hover */
+
+/* ===== SECTIONS ===== */
+.section { padding: clamp(4rem, 9vw, 7rem) 1.5rem; } /* Generous top/bottom spacing that scales with screen size */
+.section.alt { background: var(--bg-alt); } /* Alternate background for visual rhythm */
+.container { max-width: 1080px; margin: 0 auto; } /* Centers content with a maximum width */
+.container.narrow { max-width: 760px; } /* Narrower variant for easier reading */
+.lead { color: var(--muted); font-size: 1.1rem; } /* Slightly larger gray intro text */
+
+.statement { /* Your paragraph block */
+  margin: 1.5rem 0 0; /* Space above, none below */
+  padding: 0 0 0 1.5rem; /* Left padding only */
+  border-left: 4px solid var(--accent); /* Orange vertical line */
+  font-size: 1.1rem; /* Slightly larger reading text */
+} /* End of statement */
+.statement p:last-child { margin-bottom: 0; } /* Removes extra space after the final paragraph */
+
+/* ===== CARDS ===== */
+.cards { /* Grid holding the cards */
+  display: grid; /* Grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* As many equal columns as fit, each at least 230px */
+  gap: 1.5rem; /* Space between cards */
+  margin-top: 2rem; /* Space above the grid */
+} /* End of cards */
+.card { /* Individual card */
+  background: var(--card); /* White */
+  padding: 2rem 1.6rem; /* Inner spacing */
+  border-radius: var(--radius); /* Rounded corners */
+  border: 1px solid var(--line); /* Thin border */
+  box-shadow: var(--shadow); /* Soft shadow */
+  transition: transform .25s, box-shadow .25s; /* Smooth hover animation */
+} /* End of card */
+.card:hover { /* Hover state */
+  transform: translateY(-6px); /* Lifts the card */
+  box-shadow: 0 14px 32px rgba(29,36,51,.13); /* Deeper shadow */
+} /* End of card hover */
+.card p { color: var(--muted); margin: 0; } /* Gray card text with no extra margin */
+.icon { /* Icon square on each card */
+  width: 48px; /* Width */
+  height: 48px; /* Height */
+  display: grid; /* Grid for centering */
+  place-items: center; /* Centers the symbol */
+  font-size: 1.3rem; /* Symbol size */
+  background: rgba(217,130,43,.15); /* Pale orange tint */
+  color: var(--accent); /* Orange symbol */
+  border-radius: 12px; /* Rounded square */
+  margin-bottom: 1rem; /* Gap below the icon */
+} /* End of icon */
+
+/* ===== STEPS ===== */
+.steps { /* Ordered list container */
+  list-style: none; /* Removes default numbers (we draw our own) */
+  padding: 0; /* Removes default indent */
+  margin: 2rem 0 0; /* Space above only */
+  display: grid; /* Grid layout */
+  gap: 1.5rem; /* Space between steps */
+} /* End of steps */
+.steps li { /* One step */
+  display: flex; /* Number and text side by side */
+  gap: 1.2rem; /* Space between number and text */
+  align-items: flex-start; /* Aligns to the top */
+} /* End of steps li */
+.steps h3 { margin-bottom: .2em; } /* Tight gap under the step title */
+.steps p { margin: 0; color: var(--muted); } /* Gray description with no margin */
+.num { /* Number circle */
+  flex: 0 0 auto; /* Prevents shrinking */
+  width: 44px; /* Width */
+  height: 44px; /* Height */
+  border-radius: 50%; /* Circle */
+  display: grid; /* Grid for centering */
+  place-items: center; /* Centers the number */
+  background: var(--brand); /* Teal */
+  color: #fff; /* White number */
+  font-weight: 700; /* Bold */
+} /* End of num */
+
+/* ===== FORM ===== */
+form { /* Contact form */
+  margin-top: 2rem; /* Space above */
+  display: grid; /* Stack fields vertically */
+  gap: 1.2rem; /* Space between fields */
+} /* End of form */
+.field { display: grid; gap: .35rem; } /* Label, input and error stacked with small gaps */
+label { font-weight: 600; font-size: .95rem; } /* Bold, slightly small labels */
+input, textarea { /* Text inputs */
+  font: inherit; /* Uses the page font */
+  padding: .8rem 1rem; /* Inner spacing */
+  border-radius: 10px; /* Rounded corners */
+  border: 1.5px solid var(--line); /* Light border */
+  background: #fff; /* White */
+  color: var(--ink); /* Dark text */
+  transition: border-color .2s, box-shadow .2s; /* Smooth focus effect */
+} /* End of inputs */
+input:focus, textarea:focus { /* When the user clicks into a field */
+  outline: none; /* Removes default outline (we add our own below) */
+  border-color: var(--brand); /* Teal border */
+  box-shadow: 0 0 0 3px rgba(31,78,95,.18); /* Soft teal glow */
+} /* End of focus */
+.field.invalid input, .field.invalid textarea { border-color: #c0392b; } /* Red border when script.js marks the field invalid */
+.error { /* Error message text */
+  color: #c0392b; /* Red */
+  font-size: .85rem; /* Small */
+  min-height: 1.1em; /* Reserves space so the layout doesn't jump */
+} /* End of error */
+form .btn { justify-self: start; } /* Keeps the submit button its natural width, aligned left */
+.form-status { margin: 0; font-weight: 500; color: var(--brand); } /* Success/status message under the button */
+
+/* ===== FOOTER ===== */
+.site-footer { /* Bottom bar */
+  display: flex; /* Items in a row */
+  justify-content: space-between; /* Copyright left, link right */
+  align-items: center; /* Vertically centered */
+  flex-wrap: wrap; /* Wraps on narrow screens */
+  gap: .5rem; /* Space when wrapped */
+  padding: 1.5rem clamp(1rem, 4vw, 3rem); /* Inner spacing */
+  background: var(--brand-dark); /* Dark teal */
+  color: #dbe6ea; /* Light text */
+  font-size: .9rem; /* Slightly small */
+} /* End of footer */
+.site-footer p { margin: 0; } /* Removes paragraph margin */
+.site-footer a { text-decoration: none; } /* No underline by default */
+.site-footer a:hover { text-decoration: underline; } /* Underline on hover */
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { /* Starting state: hidden and slightly lowered */
+  opacity: 0; /* Invisible */
+  transform: translateY(24px); /* Shifted down 24px */
+  transition: opacity .7s ease, transform .7s ease; /* Smooth fade and slide */
+} /* End of reveal */
+.reveal.visible { /* Added by script.js when scrolled into view */
+  opacity: 1; /* Fully visible */
+  transform: none; /* Back to its normal position */
+} /* End of visible */
+
+/* ===== MOBILE LAYOUT (screens 720px wide or less) ===== */
+@media (max-width: 720px) { /* Everything inside applies only on small screens */
+  .nav-toggle { display: block; } /* Shows the hamburger button */
+  .nav { /* Menu becomes a dropdown panel */
+    position: absolute; /* Positioned under the header */
+    top: var(--header-h); /* Starts right below the header */
+    left: 0; /* Left edge */
+    right: 0; /* Right edge, so it spans the full width */
+    flex-direction: column; /* Links stacked vertically */
+    gap: 0; /* No gap; links use their own padding */
+    background: var(--bg); /* Solid background */
+    border-bottom: 1px solid var(--line); /* Bottom border */
+    padding: .5rem 1.5rem 1rem; /* Inner spacing */
+    transform: translateY(-120%); /* Hidden above the screen */
+    opacity: 0; /* Invisible */
+    pointer-events: none; /* Can't be clicked while hidden */
+    transition: transform .3s, opacity .3s; /* Smooth slide and fade */
+  } /* End of mobile nav */
+  .nav.open { /* Added by script.js when the button is tapped */
+    transform: none; /* Slides into view */
+    opacity: 1; /* Visible */
+    pointer-events: auto; /* Clickable again */
+  } /* End of open state */
+  .nav a { padding: .8rem 0; width: 100%; } /* Bigger tap targets for mobile */
+  .nav .nav-cta { text-align: center; margin-top: .5rem; } /* Centers the button text and adds space above */
+} /* End of mobile rules */
+
+/* ===== ACCESSIBILITY: respect users who prefer less motion ===== */
+@media (prefers-reduced-motion: reduce) { /* Applies if the visitor's device asks for reduced motion */
+  html { scroll-behavior: auto; } /* Turns off smooth scrolling */
+  *, *::before, *::after { /* Targets every element */
+    animation: none !important; /* Disables all animations */
+    transition: none !important; /* Disables all transitions */
+  } /* End of universal rule */
+  .reveal { opacity: 1; transform: none; } /* Shows reveal elements immediately instead of animating */
+} /* End of reduced-motion rules */
